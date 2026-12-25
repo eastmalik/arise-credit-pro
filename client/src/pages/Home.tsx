@@ -1,157 +1,136 @@
 /*
   ARISE CREDIT PRO — Home Page
-  Design: Bold Financial Authority
-  Sections: Nav, Hero, About, Services, Testimonials, Booking CTA, FAQ, Footer
-  Colors: Deep Navy hero, Royal Blue CTAs, White/off-white content
-  Typography: Montserrat headlines, Nunito Sans body
+  Copy: owner's "Complete Website Copy & Strategic Funnel Blueprint" (Dec 2026),
+  with lines that read as guarantees reworded (Credit Repair Organizations Act).
+  Colors: dark slate #111111, metallic gold #D4AF37, white.
+  Sections: Announcement bar, Nav, Hero, Pain points, Roadmap, Pricing (Starter
+  only), FAQ, Booking CTA, Client portal, Footer.
+  No testimonials section: the blueprint's sample testimonials are not real
+  clients. Add one only with real reviews the owner has written permission for.
 */
 
 import { useState, useEffect } from "react";
-import {
-  ChevronDown,
-  ChevronUp,
-  CheckCircle2,
-  ArrowRight,
-  Shield,
-  TrendingUp,
-  FileSearch,
-  AlertCircle,
-  CreditCard,
-  BookOpen,
-  Zap,
-  DollarSign,
-  Star,
-  Menu,
-  X,
-  Phone,
-  Mail,
-  Instagram,
-  Facebook,
-} from "lucide-react";
+import { ChevronDown, ArrowRight, Menu, X, ShieldCheck, Layers, MonitorSmartphone } from "lucide-react";
 import ClientPortalCTA from "@/components/ClientPortalCTA";
+import StarterCard from "@/components/StarterCard";
 import FamilyFooter, { EAST_CONSULTING_URL, FLOW_URL } from "@/components/FamilyFooter";
+import { CONSULTATION_URL, CLIENT_PORTAL_URL, DARK, GOLD } from "@/lib/arise";
 
-const TYPEFORM_URL = "https://api.leadconnectorhq.com/widget/form/scRngtj3OIHcuu6Y01XY";
+const HEADING = { fontFamily: "Montserrat, sans-serif" } as const;
+// Darker gold for text on white (plain #D4AF37 is too faint to read there).
+const GOLD_TEXT = "#8a6d12";
+
+// ─── Announcement bar ────────────────────────────────────────────────────────
+function AnnouncementBar() {
+  return (
+    <div
+      className="w-full px-4 py-2 text-center text-xs sm:text-sm font-bold"
+      style={{ background: GOLD, color: DARK, ...HEADING }}
+    >
+      Level 1 of the 7Band Financial Roadmap | Done-For-You 3-Bureau Credit Restoration
+    </div>
+  );
+}
 
 // ─── Navbar ──────────────────────────────────────────────────────────────────
+const navLinks = [
+  { label: "Services", href: "#painpoints" },
+  { label: "How It Works", href: "#journey" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Resources", href: "/resources" },
+  { label: "Book a Call", href: "#booking" },
+];
+
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navLinks = [
-    { label: "Services", href: "#painpoints" },
-    { label: "How It Works", href: "#journey" },
-    { label: "Book a Call", href: "#booking" },
-    { label: "Pricing", href: "/store" },
-    { label: "Resources", href: "/resources" },
-  ];
-
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-white shadow-lg shadow-blue-900/10"
-          : "bg-transparent"
-      }`}
+      className={`sticky top-0 z-50 transition-shadow duration-300 ${scrolled ? "shadow-lg shadow-black/40" : ""}`}
+      style={{ background: DARK }}
     >
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-3 group">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 lg:h-20 border-b border-white/10">
+          <a href="#" className="flex items-center gap-3">
             <img
               src="/manus-storage/logo_icon_6cc3acb5.png"
               alt="Arise Credit Pro Logo"
               className="w-10 h-10 rounded-full object-cover"
             />
             <div className="flex flex-col leading-tight">
-              <span
-                className={`font-black text-lg tracking-tight transition-colors duration-300 ${
-                  scrolled ? "text-blue-900" : "text-white"
-                }`}
-                style={{ fontFamily: "Montserrat, sans-serif" }}
-              >
+              <span className="font-black text-lg tracking-tight text-white" style={HEADING}>
                 Arise Credit
               </span>
-              <span
-                className={`text-xs font-semibold tracking-widest uppercase transition-colors duration-300 ${
-                  scrolled ? "text-blue-600" : "text-blue-200"
-                }`}
-                style={{ fontFamily: "Montserrat, sans-serif" }}
-              >
+              <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: GOLD, ...HEADING }}>
                 Pro
               </span>
             </div>
           </a>
 
-          {/* Desktop Nav + CTA grouped on the right */}
           <div className="hidden lg:flex items-center gap-6">
             <nav className="flex items-center gap-6">
               {navLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className={`text-sm font-semibold tracking-wide transition-all duration-300 hover:text-blue-400 relative group ${
-                    scrolled ? "text-slate-700" : "text-white/90"
-                  }`}
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
+                  className="text-sm font-semibold tracking-wide text-white/85 hover:text-[#D4AF37] transition-colors"
+                  style={HEADING}
                 >
                   {link.label}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full" />
                 </a>
               ))}
             </nav>
             <a
-              href={TYPEFORM_URL}
+              href={CLIENT_PORTAL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary text-sm py-3 px-6"
+              className="inline-flex items-center min-h-[48px] px-6 rounded-xl text-sm font-black transition-opacity hover:opacity-90"
+              style={{ background: GOLD, color: DARK, ...HEADING }}
             >
-              Get Started
+              Client Login Portal
             </a>
           </div>
 
-          {/* Mobile menu toggle */}
           <button
-            className={`lg:hidden p-2 rounded-md transition-colors ${
-              scrolled ? "text-blue-900" : "text-white"
-            }`}
+            className="lg:hidden p-2 rounded-md text-white"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-blue-100 shadow-xl">
-          <div className="container mx-auto px-4 py-6 flex flex-col gap-4">
+        <div className="lg:hidden border-b border-white/10" style={{ background: DARK }}>
+          <div className="px-4 py-5 flex flex-col gap-2">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-slate-700 font-semibold text-base py-2 border-b border-slate-100"
-                style={{ fontFamily: "Montserrat, sans-serif" }}
+                className="text-white font-semibold text-base py-3 border-b border-white/10"
+                style={HEADING}
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
               </a>
             ))}
             <a
-              href={TYPEFORM_URL}
+              href={CLIENT_PORTAL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary text-center mt-2"
+              className="flex items-center justify-center min-h-[48px] mt-3 rounded-xl font-black"
+              style={{ background: GOLD, color: DARK, ...HEADING }}
               onClick={() => setMobileOpen(false)}
             >
-              Get Started
+              Client Login Portal
             </a>
           </div>
         </div>
@@ -161,242 +140,205 @@ function Navbar() {
 }
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
+const trustBadges = [
+  { icon: ShieldCheck, label: "Done-For-You Dispute Management" },
+  { icon: Layers, label: "All 3 Major Credit Bureaus" },
+  { icon: MonitorSmartphone, label: "Real-Time Client Portal Tracking" },
+];
+
 function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Background image */}
+    <section className="relative overflow-hidden" style={{ background: DARK }}>
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/manus-storage/hero_bg_4c30ca62.jpg')" }}
+        className="absolute inset-0 opacity-40"
+        style={{ background: `radial-gradient(ellipse at 80% 0%, ${GOLD}33, transparent 60%)` }}
       />
-      {/* Deep navy/blue gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-950/95 via-blue-900/85 to-blue-800/75" />
-
-      <div className="relative container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-32 lg:py-40">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
         <div className="max-w-3xl">
-
-          {/* Headline */}
-          <h1
-            className="text-5xl sm:text-6xl lg:text-7xl font-black text-white leading-[1.05] mb-6 animate-fade-up delay-100"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
-          >
-            Arise Above
-            <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-sky-300">
-              Your Credit Score
-            </span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.08] mb-6" style={HEADING}>
+            Arise Above Your Credit Score.{" "}
+            <span style={{ color: GOLD }}>Challenge Credit Report Errors. Build Toward Financial Freedom.</span>
           </h1>
-
-          {/* Subheadline */}
-          <p className="text-blue-100/90 text-lg sm:text-xl leading-relaxed mb-8 max-w-xl animate-fade-up delay-200">
-            You work hard. You deserve the home, the car, the business funding. Arise Credit Pro is the trusted, done-for-you partner that turns your credit from a barrier into a bridge — to everything you've been working toward.
+          <p className="text-white/80 text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl">
+            You work hard, and you deserve the home, the vehicle, and the business funding you have earned. Arise
+            Credit Pro is your trusted, done-for-you partner that transforms your credit report from a barrier into a
+            bridge.
           </p>
 
+          <a
+            href={CONSULTATION_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 min-h-[56px] px-8 rounded-xl text-base font-black transition-opacity hover:opacity-90 shadow-lg"
+            style={{ background: GOLD, color: DARK, ...HEADING }}
+          >
+            Schedule Your Free Strategy Session <ArrowRight size={18} />
+          </a>
+          <p className="mt-3 text-sm text-white/60">30-Minute Credit Review · 100% No Cost &amp; No Obligation</p>
 
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 animate-fade-up delay-400">
-            <a
-              href={TYPEFORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary text-base animate-pulse-glow"
-            >
-              Start Your Transformation <ArrowRight size={18} />
-            </a>
-
-          </div>
-
-
+          <a
+            href={CLIENT_PORTAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block mt-6 text-sm font-bold underline underline-offset-4 hover:opacity-80"
+            style={{ color: GOLD }}
+          >
+            Current Client? Access Client Portal
+          </a>
         </div>
-      </div>
 
-      {/* Bottom wave */}
-      <div className="absolute bottom-0 left-0 right-0">
-        <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 80L1440 80L1440 40C1200 0 960 80 720 40C480 0 240 80 0 40L0 80Z" fill="white" />
-        </svg>
+        <ul className="mt-14 grid gap-4 md:grid-cols-3">
+          {trustBadges.map(({ icon: Icon, label }) => (
+            <li
+              key={label}
+              className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-5 py-4 text-white font-bold text-sm"
+              style={HEADING}
+            >
+              <Icon size={22} style={{ color: GOLD }} className="flex-shrink-0" />
+              {label}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-// ─── Does This Sound Like You ───────────────────────────────────────────────────
+// ─── Does This Sound Like You ────────────────────────────────────────────────
 const painPoints = [
   {
     emoji: "🏠",
-    title: "Denied for the home your family deserves",
-    desc: "You toured the perfect house. You imagined your kids in the backyard. Then the lender said no — and you had to explain it to your family on the drive home.",
+    title: "Denied for the Home Your Family Deserves",
+    desc: "You toured the ideal house, pictured your kids in the backyard, and imagined making memories. Then the lender said no—leaving you to explain the rejection on the drive home.",
   },
   {
     emoji: "🚗",
-    title: "Rejected at the dealership — in front of everyone",
-    desc: "The salesperson's face said it all. You work hard, you make decent money, but that number on your report keeps slamming doors in your face.",
+    title: "Rejected at the Dealership",
+    desc: "You work hard and make decent money, but the moment the salesperson pulled your 3-bureau report, everything changed. An inaccurate mark keeps slamming doors in your face.",
   },
   {
     emoji: "💼",
-    title: "Your business dream is on hold — again",
-    desc: "You have the plan, the drive, the market. But every lender looks at your personal credit and says no. Your entrepreneurial future is being held hostage by your past.",
+    title: "Business Dreams Held Hostage",
+    desc: "You possess the plan, the drive, and the market opportunity. However, traditional lenders judge your commercial potential solely by personal credit marks, freezing your growth.",
   },
   {
     emoji: "😰",
-    title: "Terrified of getting scammed — again",
-    desc: "You've seen the ads. 'Fix your credit in 30 days!' You've been burned before. You don't know who to trust, and every day you wait costs you more in interest.",
+    title: "Terrified of Getting Scammed Again",
+    desc: "You have seen advertisements promising overnight score miracles. After being burned by generic templates, you do not know who to trust, and every month you wait costs you more in interest.",
   },
 ];
 
 function PainPoints() {
   return (
-    <section id="painpoints" className="py-24 bg-white">
-      <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2
-            className="text-4xl sm:text-5xl font-black text-blue-950 mb-6 leading-tight"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
-          >
+    <section id="painpoints" className="py-20 sm:py-24 bg-white scroll-mt-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-14">
+          <h2 className="text-3xl sm:text-5xl font-black mb-6 leading-tight" style={{ color: DARK, ...HEADING }}>
             Does This Sound Like You?
+            <span className="block mt-2 text-2xl sm:text-3xl" style={{ color: GOLD_TEXT }}>
+              Life Happened—And the System Punished You For It.
+            </span>
           </h2>
-          <p className="text-slate-600 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed">
-            You are not irresponsible. You are not a failure. Life happened — a medical bill, a job loss, a divorce — and the credit system punished you for it. Here is what that looks like in real life.
+          <p className="text-slate-600 text-lg max-w-3xl mx-auto leading-relaxed">
+            Financial setbacks rarely happen because someone is irresponsible. Unexpected medical bills, sudden job
+            losses, or personal transitions can instantly impact a credit score. You are not a failure, and you are
+            certainly not branded for life. You simply need a clear path forward and a trusted partner who knows how to
+            navigate the system.
           </p>
         </div>
 
-        {/* Pain Point Cards */}
-        <div className="grid sm:grid-cols-2 gap-6 mb-16">
+        <div className="grid md:grid-cols-2 gap-6 mb-14">
           {painPoints.map(({ emoji, title, desc }) => (
-            <div
-              key={title}
-              className="flex gap-5 p-7 rounded-2xl border border-slate-100 bg-slate-50 hover:shadow-md transition-shadow duration-300"
-            >
-              <div className="w-14 h-14 flex-shrink-0 bg-blue-100 rounded-xl flex items-center justify-center text-3xl">
+            <div key={title} className="flex gap-5 p-6 sm:p-7 rounded-2xl border border-slate-200 bg-slate-50">
+              <div
+                className="w-14 h-14 flex-shrink-0 rounded-xl flex items-center justify-center text-3xl"
+                style={{ background: `${GOLD}26` }}
+              >
                 {emoji}
               </div>
               <div>
-                <h3
-                  className="font-black text-blue-950 text-base sm:text-lg mb-2 leading-snug"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
+                <h3 className="font-black text-lg mb-2 leading-snug" style={{ color: DARK, ...HEADING }}>
                   {title}
                 </h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{desc}</p>
+                <p className="text-slate-600 text-sm leading-relaxed">{desc}</p>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Quote Block */}
-        <div
-          className="relative rounded-2xl p-10 text-center overflow-hidden"
-          style={{
-            background: "linear-gradient(135deg, oklch(0.18 0.08 264), oklch(0.30 0.18 264))",
-          }}
-        >
-          {/* Decorative circles */}
-          <div className="absolute -top-8 -left-8 w-40 h-40 rounded-full bg-white/5" />
-          <div className="absolute -bottom-8 -right-8 w-56 h-56 rounded-full bg-white/5" />
-          <blockquote className="relative z-10">
-            <p
-              className="text-white text-xl sm:text-2xl font-semibold leading-relaxed mb-6 max-w-3xl mx-auto"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              &ldquo;You are not alone, and you are certainly not &lsquo;branded for life.&rsquo; You just need a clear path — and a partner who actually knows the way.&rdquo;
-            </p>
-            <cite className="text-blue-200 text-base font-bold not-italic tracking-widest uppercase">
-              — Arise Credit Pro
-            </cite>
-          </blockquote>
-        </div>
+        <blockquote className="rounded-2xl p-8 sm:p-10 text-center border-l-4" style={{ background: DARK, borderColor: GOLD }}>
+          <p className="text-white text-xl sm:text-2xl font-semibold leading-relaxed mb-6 max-w-3xl mx-auto" style={HEADING}>
+            &ldquo;You are not alone, and you are certainly not branded for life. You just need a clear path—and a
+            partner who actually knows the way.&rdquo;
+          </p>
+          <cite className="text-sm font-bold not-italic tracking-widest uppercase" style={{ color: GOLD }}>
+            — Arise Credit Pro Team
+          </cite>
+        </blockquote>
       </div>
     </section>
   );
 }
 
-/// ─── Level 1 Journey ────────────────────────────────────────────────────────────
+// ─── Level 1 Roadmap ─────────────────────────────────────────────────────────
 // Arise Credit Pro is Level 1 (The Credit Shield) of the 7Band map. Levels 2–3
 // belong to East Consulting LLC; Arise hands off rather than bundling them.
 const journeySteps = [
   {
-    number: "01",
-    title: "Free Consultation",
-    desc: "We start with a no-cost strategy session to review your credit reports and see whether the Restoration Program fits.",
+    title: "Free Strategy Consultation",
+    desc: "We begin with a no-cost strategy session to audit your credit reports, identify inaccurate or outdated items, and confirm whether our Restoration Program fits your goals.",
   },
   {
-    number: "02",
-    title: "Enroll",
-    desc: "Sign your service agreement and set up IdentityIQ, the credit monitoring we work from.",
+    title: "Simple Enrollment & Account Setup",
+    desc: "Sign your digital service agreement and activate your IdentityIQ credit monitoring account ($1 for a 7-day trial) so our team can securely access your 3-bureau report history.",
   },
   {
-    number: "03",
-    title: "Dispute Work",
-    desc: "Month by month, we challenge errors and inaccurate items with all three bureaus and keep you updated in your client portal.",
+    title: "Done-For-You Dispute Execution",
+    desc: "Month by month, our team audits your credit files, drafts custom dispute reasons for inaccurate items, and mails First Class letters directly to Equifax, Experian, and TransUnion.",
   },
   {
-    number: "04",
-    title: "Next: Levels 2–3",
-    desc: "When your credit is in order, East Consulting LLC helps you set up your business the right way and get it capital-ready.",
+    title: "Real-Time Portal Tracking & Progression",
+    desc: "Review dispute responses directly inside your client portal after every 30-day round. Once your rounds are complete, you can move on to Level 2 with East Consulting LLC for business structuring and capital readiness.",
   },
 ];
 
-function TransformationJourney() {
+function Roadmap() {
   return (
-    <section id="journey" className="py-24 bg-white">
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2
-            className="text-4xl lg:text-5xl font-black text-blue-950 mb-3"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
-          >
-            Level 1: The Credit Shield
-          </h2>
-          <p className="text-slate-500 text-lg max-w-2xl mx-auto">
-            Arise Credit Pro is the first level of the 7Band map. Here is how it works, and where it leads.
+    <section id="journey" className="py-20 sm:py-24 scroll-mt-20" style={{ background: DARK }}>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-14">
+          <p className="text-xs font-black tracking-[0.2em] uppercase mb-3" style={{ color: GOLD, ...HEADING }}>
+            Level 1: The Credit Shield Roadmap
           </p>
+          <h2 className="text-3xl sm:text-5xl font-black text-white leading-tight max-w-4xl mx-auto" style={HEADING}>
+            How We Challenge Bureau Errors and Build Your Financial Foundation
+          </h2>
         </div>
 
-        {/* Steps */}
-        <div className="relative">
-          {/* Connector line (desktop) */}
-          <div className="hidden lg:block absolute top-10 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-blue-200 via-blue-400 to-blue-200" />
+        <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {journeySteps.map((step, i) => (
+            <li key={step.title} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <span
+                className="inline-flex w-12 h-12 rounded-full items-center justify-center text-lg font-black mb-5"
+                style={{ background: GOLD, color: DARK, ...HEADING }}
+              >
+                {i + 1}
+              </span>
+              <h3 className="font-black text-white text-lg mb-2" style={HEADING}>
+                {step.title}
+              </h3>
+              <p className="text-white/70 text-sm leading-relaxed">{step.desc}</p>
+            </li>
+          ))}
+        </ol>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {journeySteps.map((step, i) => (
-              <div key={step.number} className="relative flex flex-col items-center text-center">
-                {/* Step circle */}
-                <div
-                  className="w-20 h-20 rounded-full flex items-center justify-center mb-6 shadow-lg relative z-10"
-                  style={{
-                    background: i % 2 === 0
-                      ? "linear-gradient(135deg, oklch(0.45 0.22 264), oklch(0.35 0.20 264))"
-                      : "linear-gradient(135deg, oklch(0.55 0.22 264), oklch(0.42 0.20 264))",
-                  }}
-                >
-                  <span
-                    className="text-white text-2xl font-black"
-                    style={{ fontFamily: "Montserrat, sans-serif" }}
-                  >
-                    {step.number}
-                  </span>
-                </div>
-                <h3
-                  className="font-black text-blue-950 text-lg mb-2"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  {step.title}
-                </h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
           <a
             href={EAST_CONSULTING_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-blue-600 text-white font-black px-7 py-3.5 rounded-full text-sm hover:bg-blue-700 transition-colors shadow-lg"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-xl text-sm font-black transition-opacity hover:opacity-90"
+            style={{ background: GOLD, color: DARK, ...HEADING }}
           >
             Next step: East Consulting LLC <ArrowRight size={16} />
           </a>
@@ -404,8 +346,8 @@ function TransformationJourney() {
             href={FLOW_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border-2 border-blue-600 text-blue-700 font-black px-7 py-3 rounded-full text-sm hover:bg-blue-50 transition-colors"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
+            className="inline-flex items-center justify-center min-h-[48px] px-7 rounded-xl text-sm font-black border-2 text-white hover:bg-white/5"
+            style={{ borderColor: GOLD, ...HEADING }}
           >
             Credit already strong? Join THE FLOW
           </a>
@@ -415,56 +357,24 @@ function TransformationJourney() {
   );
 }
 
-
-// ─── Booking CTA ──────────────────────────────────────────────────────────────
-function BookingCTA() {
+// ─── Pricing (Starter only) ──────────────────────────────────────────────────
+function Pricing() {
   return (
-    <section
-      id="booking"
-      className="relative overflow-hidden py-20 px-6 bg-white"
-    >
-      {/* Decorative circles */}
-      <div
-        className="absolute -left-16 -bottom-16 w-64 h-64 rounded-full opacity-10"
-        style={{ background: "oklch(0.55 0.20 264)" }}
-      />
-      <div
-        className="absolute -right-16 -top-16 w-64 h-64 rounded-full opacity-10"
-        style={{ background: "oklch(0.55 0.20 264)" }}
-      />
-
-      <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <h2
-          className="font-black text-blue-950 mb-5 leading-tight"
-          style={{ fontFamily: "Montserrat, sans-serif", fontSize: "52px" }}
-        >
-          Ready to Restore Your Credit?
-        </h2>
-        <p className="text-slate-700 mb-10 max-w-2xl mx-auto leading-relaxed" style={{ fontSize: "19px" }}>
-          Book your free 30-minute credit consultation. We'll review your situation, identify what's hurting your score, and map out a clear path to financial freedom at no cost and no obligation.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <a
-            href={TYPEFORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-blue-600 text-white font-black px-8 py-4 rounded-full text-base hover:bg-blue-700 transition-colors shadow-lg"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
-          >
-            Schedule Free Consultation
-          </a>
-          <a
-            href="#painpoints"
-            className="inline-flex items-center gap-2 border-2 border-blue-600 text-blue-700 font-black px-8 py-4 rounded-full text-base hover:bg-blue-50 transition-colors"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
-          >
-            Learn More
-          </a>
+    <section id="pricing" className="py-20 sm:py-24 bg-white scroll-mt-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl sm:text-5xl font-black mb-4" style={{ color: DARK, ...HEADING }}>
+            Simple, Transparent Pricing
+          </h2>
+          <p className="text-slate-600 text-lg max-w-2xl mx-auto">
+            Done-for-you credit restoration, one monthly round at a time.
+          </p>
         </div>
-        <p className="mt-8 text-slate-600">
-          Prefer to do it yourself?{" "}
-          <a href="/store#guide" className="font-bold text-blue-700 hover:underline">
-            See the $27 Fix Your File guide
+        <StarterCard />
+        <p className="mt-10 text-center text-slate-600">
+          Prefer to fix your credit yourself?{" "}
+          <a href="/store#guide" className="font-bold underline underline-offset-4" style={{ color: GOLD_TEXT }}>
+            Learn more about the $27 &ldquo;Fix Your File&rdquo; DIY Guide.
           </a>
         </p>
       </div>
@@ -472,120 +382,151 @@ function BookingCTA() {
   );
 }
 
+// ─── FAQ ─────────────────────────────────────────────────────────────────────
+const faqs = [
+  {
+    q: "Why should I use a done-for-you service instead of writing dispute letters myself?",
+    a: "While individuals have the legal right to challenge credit items themselves, customizing dispute reasons across all three bureaus requires ongoing research, proper formatting, and monthly First Class mailings. Arise Credit Pro manages up to 10 items per round on a done-for-you basis, saving you hours of research and mailing.",
+  },
+  {
+    q: "How does the $100 monthly billing structure work?",
+    a: "We operate with complete transparency. You are billed $100 only after each monthly dispute round has been completed and verified by our team. You are never locked into a long-term contract and can cancel your service at any time.",
+  },
+  {
+    q: "Why is IdentityIQ credit monitoring required?",
+    a: "IdentityIQ provides the secure 3-bureau data feed our audit team uses to review your credit files and track monthly progress without triggering a hard inquiry on your score. IdentityIQ offers a 7-day trial for $1, followed by $32.86/month billed directly by IdentityIQ.",
+  },
+  {
+    q: "How many dispute items are challenged in each round?",
+    a: "Under the Starter Package, our team audits your 3-bureau files and challenges up to 10 inaccurate, outdated, or unverifiable items across Equifax, Experian, and TransUnion per 30-day cycle.",
+  },
+  {
+    q: "What happens after my dispute rounds are complete?",
+    a: "Arise Credit Pro represents Level 1 of the 7Band financial roadmap. Once your rounds are complete, you can progress to Level 2 with East Consulting LLC to structure your business properly and work toward capital readiness.",
+  },
+];
+
+function FAQ() {
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <section id="faq" className="py-20 sm:py-24 bg-slate-50 scroll-mt-20">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl sm:text-5xl font-black text-center mb-12" style={{ color: DARK, ...HEADING }}>
+          Frequently Asked Questions
+        </h2>
+        <div className="space-y-4">
+          {faqs.map((item, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={item.q} className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+                <button
+                  className="w-full flex items-center justify-between gap-4 text-left px-5 sm:px-6 py-4 min-h-[56px]"
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                >
+                  <span className="font-black text-base" style={{ color: DARK, ...HEADING }}>
+                    {item.q}
+                  </span>
+                  <ChevronDown
+                    size={20}
+                    className={`flex-shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                    style={{ color: GOLD_TEXT }}
+                  />
+                </button>
+                {isOpen && <p className="px-5 sm:px-6 pb-5 text-slate-600 leading-relaxed">{item.a}</p>}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Booking CTA ──────────────────────────────────────────────────────────────
+function BookingCTA() {
+  return (
+    <section id="booking" className="py-20 px-4 scroll-mt-20" style={{ background: DARK }}>
+      <div className="max-w-3xl mx-auto text-center">
+        <h2 className="text-3xl sm:text-5xl font-black text-white mb-5 leading-tight" style={HEADING}>
+          Ready to Take the First Step?
+        </h2>
+        <p className="text-white/75 text-lg mb-10 leading-relaxed">
+          Book your free 30-minute strategy session. We&rsquo;ll review your 3-bureau reports with you, point out
+          inaccurate or outdated items, and map out a clear plan, at no cost and no obligation.
+        </p>
+        <a
+          href={CONSULTATION_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 min-h-[56px] px-8 rounded-xl text-base font-black transition-opacity hover:opacity-90"
+          style={{ background: GOLD, color: DARK, ...HEADING }}
+        >
+          Schedule Your Free Strategy Session <ArrowRight size={18} />
+        </a>
+        <p className="mt-3 text-sm text-white/60">30-Minute Credit Review · 100% No Cost &amp; No Obligation</p>
+      </div>
+    </section>
+  );
+}
 
 // ─── Footer ───────────────────────────────────────────────────────────────────
 function Footer() {
+  const cols = [
+    { heading: "Services", links: navLinks },
+    {
+      heading: "Clients",
+      links: [
+        { label: "Client Login Portal", href: CLIENT_PORTAL_URL },
+        { label: "FAQ", href: "#faq" },
+      ],
+    },
+    { heading: "Legal", links: [{ label: "Privacy Policy", href: "/privacy-policy" }] },
+  ];
   return (
-    <footer
-      className="py-16"
-      style={{
-        background: "linear-gradient(135deg, oklch(0.14 0.07 264), oklch(0.20 0.12 264))",
-      }}
-    >
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-5 gap-10 mb-12">
-          {/* Brand */}
-          <div className="lg:col-span-2">
+    <footer className="py-14 border-t border-white/10" style={{ background: DARK }}>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-5 mb-10">
+          <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <img
-                src="/manus-storage/logo_icon_6cc3acb5.png"
-                alt="Arise Credit Pro"
-                className="w-10 h-10 rounded-full"
-              />
+              <img src="/manus-storage/logo_icon_6cc3acb5.png" alt="Arise Credit Pro" className="w-10 h-10 rounded-full" />
               <div>
-                <div
-                  className="text-white font-black text-lg"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
+                <div className="text-white font-black text-lg" style={HEADING}>
                   Arise Credit
                 </div>
-                <div
-                  className="text-blue-300 text-xs font-bold tracking-widest uppercase"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
+                <div className="text-xs font-bold tracking-widest uppercase" style={{ color: GOLD, ...HEADING }}>
                   Pro
                 </div>
               </div>
             </div>
-            <p className="text-blue-200/80 text-sm leading-relaxed max-w-xs mb-6">
-              Done-for-you credit restoration. Level 1 of the 7Band map.
+            <p className="text-white/60 text-sm leading-relaxed max-w-xs">
+              Done-for-you credit restoration. Level 1 of the 7Band Financial Roadmap.
             </p>
-
           </div>
-
-          {/* Services */}
-          <div>
-            <h4
-              className="text-white font-black text-sm uppercase tracking-wider mb-4"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Services
-            </h4>
-            <ul className="space-y-2">
-              {[
-                { label: "Services", href: "#painpoints" },
-                { label: "How It Works", href: "#journey" },
-                { label: "Book a Call", href: "#booking" },
-                { label: "Pricing", href: "/store" },
-                { label: "Resources", href: "/resources" },
-              ].map(({ label, href }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    className="text-blue-300 hover:text-white text-sm transition-colors"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h4
-              className="text-white font-black text-sm uppercase tracking-wider mb-4"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Company
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <a href="#" className="text-blue-300 hover:text-white text-sm transition-colors">About Us</a>
-              </li>
-              <li>
-                <a href="#booking" className="text-blue-300 hover:text-white text-sm transition-colors">Contact</a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Legal */}
-          <div>
-            <h4
-              className="text-white font-black text-sm uppercase tracking-wider mb-4"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Legal
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <a href="/privacy-policy" className="text-blue-300 hover:text-white text-sm transition-colors">Privacy Policy</a>
-              </li>
-              <li>
-                <a href="#" className="text-blue-300 hover:text-white text-sm transition-colors">Terms of Service</a>
-              </li>
-              <li>
-                <a href="#" className="text-blue-300 hover:text-white text-sm transition-colors">Disclaimer</a>
-              </li>
-            </ul>
-          </div>
+          {cols.map((col) => (
+            <div key={col.heading}>
+              <h4 className="text-white font-black text-sm uppercase tracking-wider mb-4" style={HEADING}>
+                {col.heading}
+              </h4>
+              <ul className="space-y-2">
+                {col.links.map(({ label, href }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="text-white/60 hover:text-[#D4AF37] text-sm transition-colors"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-
-        <div className="border-t border-blue-800/50 pt-8 flex justify-center">
-          <p className="text-blue-400 text-center" style={{ fontSize: '21px' }}>
-            © {new Date().getFullYear()} Arise Credit Pro. All rights reserved.
-          </p>
-        </div>
+        <p className="border-t border-white/10 pt-8 text-center text-sm text-white/50">
+          © {new Date().getFullYear()} Arise Credit Pro. All rights reserved.
+        </p>
       </div>
     </footer>
   );
@@ -594,11 +535,14 @@ function Footer() {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen" style={{ background: DARK }}>
+      <AnnouncementBar />
       <Navbar />
       <Hero />
       <PainPoints />
-      <TransformationJourney />
+      <Roadmap />
+      <Pricing />
+      <FAQ />
       <BookingCTA />
       <ClientPortalCTA />
       <Footer />
