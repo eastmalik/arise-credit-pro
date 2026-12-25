@@ -9,16 +9,37 @@ Target live site: https://www.arisecreditpro.com (GitHub Pages, deployed from
 
 ## How the business runs (owner's system)
 
-- Site path: Pricing → "Book Your Free Consultation" ($120 Restoration
-  Program) → GoHighLevel form → GoHighLevel calendar → automated pipeline.
-  Keep this path; the site doesn't take payment.
+- Site path: "Schedule Your Free Strategy Session" / "Get Started with the
+  Starter Package" → GoHighLevel form → GoHighLevel calendar → automated
+  pipeline. Keep this path; the site doesn't take payment.
 - Contract signing and billing happen after the call, outside the site:
   billing runs through Authorize.net (invoice and/or recurring subscription).
-- The owner chose not to state billing timing ("billed at month end",
-  "nothing charged at signup") on the site. Don't add it.
+- Billing timing (owner's Dec 2026 copy, replaces the earlier "don't state
+  it" rule): "Billed after each monthly round is completed · Cancel anytime"
+  and "You pay Arise Credit Pro only after each round's work is completed."
+  Keep the site matching that.
 - Arise is Level 1 of the 7Band map; Levels 2–3 go to East Consulting LLC.
   There is a higher-level system behind all the sites; ask the owner before
   restructuring funnels.
+
+## Current site (Dec 2026 copy update)
+
+- Home follows the owner's "Complete Website Copy & Strategic Funnel
+  Blueprint": gold announcement bar, hero, "Does This Sound Like You?" cards,
+  Level 1 Credit Shield Roadmap (4 steps), pricing, FAQ, booking band.
+  Colors: dark slate #111111, metallic gold #D4AF37, white. CTAs at least
+  48px tall; everything stacks to one column on phones.
+- Pricing shows the Starter Package ($100/month) only (owner's choice).
+  Offer details live in `client/src/lib/arise.ts`; the card is
+  `client/src/components/StarterCard.tsx` (Home and /store).
+- Client Login Portal button (nav, hero, portal band) goes to ScoreXer.
+- Guarantee-style lines from the owner's copy were reworded (e.g. "Turn
+  Damaged Credit Into Financial Freedom" → "Challenge Credit Report Errors.
+  Build Toward Financial Freedom."; "once your file is restored" → "once your
+  rounds are complete"). Keep that wording.
+- No testimonials: the copy's sample testimonials (Marcus T., Elena R.,
+  David K.) are not real clients. Add real reviews only with the clients'
+  written permission.
 
 ## Before merging any change
 
