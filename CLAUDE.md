@@ -32,6 +32,11 @@ Target live site: https://www.arisecreditpro.com (GitHub Pages, deployed from
 - Pricing shows the Starter Package ($100/month) only (owner's choice).
   Offer details live in `client/src/lib/arise.ts`; the card is
   `client/src/components/StarterCard.tsx` (Home and /store).
+- `/starter` is the owner's own Starter Package landing page (3D scroll
+  animation, black & gold), kept as a standalone file:
+  `client/public/starter/index.html`. Keep its look and animation; only the
+  booking button (→ GoHighLevel form), Meta Pixel and clickjacking guard were
+  added.
 - Client Login Portal button (nav, hero, portal band) goes to ScoreXer.
 - Guarantee-style lines from the owner's copy were reworded (e.g. "Turn
   Damaged Credit Into Financial Freedom" → "Challenge Credit Report Errors.
