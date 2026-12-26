@@ -37,6 +37,10 @@ Target live site: https://www.arisecreditpro.com (GitHub Pages, deployed from
   `client/public/starter/index.html`. Keep its look and animation; only the
   booking button (→ GoHighLevel form), Meta Pixel and clickjacking guard were
   added.
+- `/bronze` is the matching Bronze Package page (`client/public/bronze/index.html`),
+  built from the Starter page with the Bronze service agreement's details.
+- Neither page is linked from the main site (owner's choice); the owner shares
+  the links directly.
 - Client Login Portal button (nav, hero, portal band) goes to ScoreXer.
 - Guarantee-style lines from the owner's copy were reworded (e.g. "Turn
   Damaged Credit Into Financial Freedom" → "Challenge Credit Report Errors.
