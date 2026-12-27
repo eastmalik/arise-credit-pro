@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arise Credit Pro: Restore + Rebuild</title>
-<meta name="description" content="Arise Credit Pro Restore + Rebuild: 3 dispute rounds, up to 30 items per round, letters to bureaus, collectors and creditors, then a credit-building action plan. You pay only after each round's work is done.">
+<meta name="description" content="Arise Credit Pro Restore + Rebuild: everything in Bronze, plus Metro 2 escalation, disputes straight to creditors, the Credit Tracker app and a credit-building action plan. You pay only after each round's work is done.">
 <link rel="icon" type="image/png" href="/manus-storage/logo_icon_6cc3acb5.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Clickjacking guard: GitHub Pages can't send frame-blocking headers -->
@@ -54,6 +54,9 @@ h1{font:700 clamp(64px,19vw,170px)/1 Oswald,sans-serif;letter-spacing:.04em;text
 .card{display:flex;gap:18px;align-items:flex-start;text-align:left;padding:26px 28px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,55,.08) inset}
 .card svg{flex:none;margin-top:4px}
 .card h2{font:700 clamp(25px,4.4vw,34px)/1.15 Oswald,sans-serif;color:var(--gold);letter-spacing:.01em}
+.tag{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 10px 2px;border-radius:6px;font:700 13px/1.3 Inter,sans-serif;letter-spacing:.1em}
+.tag.up{background:var(--gold);color:#141210}.tag.new{border:1.5px solid var(--gold);color:var(--gold)}
+.plus{padding:18px 10px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);color:var(--gold);font:700 clamp(20px,4vw,30px)/1.2 Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;background:rgba(14,12,8,.9)}
 .card p{margin-top:8px;font-size:clamp(17px,3vw,21px);color:var(--soft);line-height:1.45}
 .promise{display:flex;gap:16px;align-items:center;justify-content:center;padding:24px 26px;border:2px solid var(--gold);border-radius:20px;background:rgba(14,12,8,.9);font-weight:700;font-size:clamp(20px,3.8vw,28px);line-height:1.3}
 .end{position:relative;padding-top:40px}
@@ -94,7 +97,7 @@ h1{font:700 clamp(64px,19vw,170px)/1 Oswald,sans-serif;letter-spacing:.04em;text
 </section>
 
 <section class="scene" data-x="0">
-<p class="lead">For people ready to deal with their whole report and keep going after. Three rounds of disputes, then a plan to build your credit, so you can get ready for <em>the home, the car or the card you want.</em></p>
+<p class="lead">Everything in Bronze, plus Metro 2 escalation, disputes straight to your creditors, the Credit Tracker app and a plan to keep building after your 3 rounds, so you can get ready for <em>the home, the car or the card you want.</em></p>
 </section>
 
 <div id="cards"></div>
@@ -117,47 +120,28 @@ h1{font:700 clamp(64px,19vw,170px)/1 Oswald,sans-serif;letter-spacing:.04em;text
 
 <script>
 {
+// Same order as Bronze; "up" = upgraded from Bronze, "new" = added in Restore + Rebuild.
 const values=[
-[
-"A line-by-line review of all 3 reports",
-"We look at Equifax, Experian and TransUnion item by item, so nothing that may be inaccurate gets missed."
-],
-[
-"A written plan and a 3-round strategy",
-"Round 1 disputes with the bureaus, Round 2 verification and debt validation, Round 3 escalation and creditor disputes. You know what\u2019s coming."
-],
-[
-"Up to 30 dispute items per round",
-"Your whole file gets worked, not just a few items."
-],
-[
-"A custom reason for every item",
-"AI-assisted letters built for your report, and our team reviews every one before it goes out."
-],
-[
-"Letters to collectors and creditors, too",
-"Debt validation letters ask collectors to prove the debt, and disputes go straight to the creditors that reported it."
-],
-[
-"Certified mail in Rounds 2 and 3",
-"Signed for, with a date/time stamp: proof your letters were received. Round 1 goes First Class, about 3 to 4 days."
-],
-[
-"Written update after every round",
-"You always know what changed and what\u2019s next."
-],
-[
-"A credit-building action plan after Round 3",
-"You know what to do next to keep improving after we\u2019re done."
-],
-[
-"Credit restoration ebook included",
-"Learn how credit works, so you can keep building after your rounds are done."
-]
+["Disputes to all 3 bureaus, done for you","No figuring out letters or the process yourself."],
+["Full 3-bureau report review","We find what\u2019s holding you back, so nothing gets missed."],
+["A custom reason for every item","Letters built for your report, not copy-paste templates."],
+["Up to 30 dispute items per round","Your whole file gets worked, not just a few items."],
+["A planned round every 30 days","Each round has a job: Round 1 disputes, Round 2 verifies, Round 3 escalates.","up"],
+["Progress report after every round","You always know what changed and what\u2019s next."],
+["Certified mail for all of Rounds 2 and 3","Every letter signed for, with a date/time stamp. Round 1 goes First Class.","up"],
+["Move up anytime","Need more? Step up to the Full Program whenever you\u2019re ready."],
+["Debt validation letters to every collector","No 3-collector limit: every collection agency reporting an item is asked to prove the debt.","up"],
+["Credit restoration ebook included","Learn how credit works, so you can keep building."],
+"PLUS",
+["Verification and Metro 2 escalation","For \u201cverified\u201d items: detailed, data-level disputes that point to the exact fields in conflict.","new"],
+["Disputes sent straight to creditors","Round 3 goes to the companies that reported the item, not just the bureaus.","new"],
+["The Credit Tracker app","Your Arise Credit Pro app for iPhone and Android. Follow your progress anytime.","new"],
+["A credit-building action plan","After Round 3, a written plan so you know what to do next to keep improving.","new"]
 ];
 const tick='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 const holder=document.getElementById('cards');
-holder.outerHTML=values.map(([t,v],i)=>`<section class="scene" data-x="${i%2?1:-1}"><div class="card">${tick}<div><h2>${t}</h2><p>${v}</p></div></div></section>`).join('');
+const tags={up:'UPGRADED',new:'NEW'};
+holder.outerHTML=values.map((r,i)=>r==='PLUS'?`<section class="scene" data-x="0"><div class="plus">Plus, new in Restore + Rebuild</div></section>`:`<section class="scene" data-x="${i%2?1:-1}"><div class="card">${tick}<div><h2>${r[0]}${r[2]?` <span class="tag ${r[2]}">${tags[r[2]]}</span>`:''}</h2><p>${r[1]}</p></div></div></section>`).join('');
 
 const root=document.documentElement;
 const still=matchMedia('(prefers-reduced-motion: reduce)');
