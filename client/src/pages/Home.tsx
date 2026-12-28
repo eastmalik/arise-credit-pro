@@ -4,7 +4,7 @@
   with lines that read as guarantees reworded (Credit Repair Organizations Act).
   Colors: dark slate #111111, metallic gold #D4AF37, white.
   Sections: Announcement bar, Nav, Hero, Pain points, Roadmap, Packages (Starter
-  and Bronze flyers, no prices), FAQ, Booking CTA, Client portal, Footer.
+  flyer, no price), FAQ, Booking CTA, Client portal, Footer.
   No testimonials section: the blueprint's sample testimonials are not real
   clients. Add one only with real reviews the owner has written permission for.
 */
@@ -12,6 +12,7 @@
 import { useState, useEffect } from "react";
 import { ChevronDown, ArrowRight, Menu, X, ShieldCheck, Layers, MonitorSmartphone } from "lucide-react";
 import ClientPortalCTA from "@/components/ClientPortalCTA";
+import PackageFlyers from "@/components/PackageFlyers";
 import FamilyFooter, { EAST_CONSULTING_URL, FLOW_URL } from "@/components/FamilyFooter";
 import { CONSULTATION_URL, CLIENT_PORTAL_URL, DARK, GOLD } from "@/lib/arise";
 
@@ -356,56 +357,19 @@ function Roadmap() {
   );
 }
 
-// ─── Packages (Starter and Bronze flyers, no prices: owner's choice) ─────────
-const packageFlyers = [
-  {
-    name: "Starter",
-    src: "/manus-storage/arise-starter-flyer.png",
-    alt: "Starter package: disputes to all 3 bureaus done for you, a full 3-bureau report review, a custom reason for every item, up to 10 dispute items per round, a new round every 30 days, a progress report after every round, and First Class mail. You pay only after each round's work is done. Cancel anytime.",
-  },
-  {
-    name: "Bronze",
-    src: "/manus-storage/arise-bronze-flyer.png",
-    alt: "Bronze package: everything in Starter with up to 30 dispute items per round, Certified mail included for collector letters, debt validation letters to collectors, and the credit restoration ebook. 3 rounds. You pay only after each round's work is done. No auto-renewal.",
-  },
-];
-
 function Pricing() {
   return (
     <section id="pricing" className="py-20 sm:py-24 bg-white scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-5xl font-black mb-4" style={{ color: DARK, ...HEADING }}>
-            Choose Your Package
+            Your First Step: The Starter Package
           </h2>
           <p className="text-slate-600 text-lg max-w-2xl mx-auto">
-            Done-for-you credit restoration, one round at a time. Pick the level of help you need, then book your free credit review.
+            Done-for-you credit restoration, one monthly round at a time. Book your free credit review to get started.
           </p>
         </div>
-        <div className="grid gap-10 md:grid-cols-2 md:gap-8 max-w-5xl mx-auto">
-          {packageFlyers.map((f) => (
-            <div key={f.name} className="flex flex-col">
-              <a
-                href={CONSULTATION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block rounded-2xl overflow-hidden shadow-2xl border-2 transition-transform hover:-translate-y-1"
-                style={{ borderColor: GOLD }}
-              >
-                <img src={f.src} alt={f.alt} loading="lazy" className="block w-full h-auto" />
-              </a>
-              <a
-                href={CONSULTATION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 flex items-center justify-center w-full min-h-[52px] text-center font-black text-base px-4 py-3 rounded-xl transition-opacity hover:opacity-90"
-                style={{ background: GOLD, color: DARK, fontFamily: "Montserrat, sans-serif" }}
-              >
-                Book Your Free Credit Review: {f.name}
-              </a>
-            </div>
-          ))}
-        </div>
+        <PackageFlyers />
         <p className="mt-10 text-center text-slate-600">
           Prefer to fix your credit yourself?{" "}
           <a href="/store#guide" className="font-bold underline underline-offset-4" style={{ color: GOLD_TEXT }}>
@@ -425,7 +389,7 @@ const faqs = [
   },
   {
     q: "How does billing work?",
-    a: "We operate with complete transparency. You are billed only after each monthly dispute round has been completed and verified by our team. Starter can be canceled at any time, and Bronze covers 3 rounds with no auto-renewal.",
+    a: "We operate with complete transparency. You are billed only after each monthly dispute round has been completed and verified by our team. You can cancel at any time.",
   },
   {
     q: "Why is IdentityIQ credit monitoring required?",
