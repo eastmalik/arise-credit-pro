@@ -44,6 +44,14 @@ Target live site: https://www.arisecreditpro.com (GitHub Pages, deployed from
 - None of these pages is linked from the main site (owner's choice); the owner shares
   the links directly.
 - Client Login Portal button (nav, hero, portal band) goes to ScoreXer.
+- Do-it-yourself book: the $27 "Fix Your File" guide was retired (Dec 2026;
+  owner turned off the GoHighLevel payment link and the "$27 Guide" workflow).
+  /store#guide now shows "The M.A.P. Game" (owner's book, paperback + Kindle on
+  Amazon) as "Coming soon" with a Book a Free Call button. When the owner sends
+  the Amazon link, set BOOK_AMAZON_URL in `client/src/pages/Store.tsx` and
+  update the home page line under pricing. The old PDF
+  (`manus-storage/fix-your-file_*.pdf`) stays up for past buyers until the
+  owner says to remove it.
 - Guarantee-style lines from the owner's copy were reworded (e.g. "Turn
   Damaged Credit Into Financial Freedom" → "Challenge Credit Report Errors.
   Build Toward Financial Freedom."; "once your file is restored" → "once your

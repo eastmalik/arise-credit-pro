@@ -374,7 +374,7 @@ function Pricing() {
         <p className="mt-10 text-center text-slate-600">
           Prefer to fix your credit yourself?{" "}
           <a href="/store#guide" className="font-bold underline underline-offset-4" style={{ color: GOLD_TEXT }}>
-            Learn more about the $27 &ldquo;Fix Your File&rdquo; DIY Guide.
+            Our do-it-yourself book, The M.A.P. Game, is coming soon.
           </a>
         </p>
       </div>

@@ -14,18 +14,18 @@ import FamilyFooter, { FLOW_URL } from "@/components/FamilyFooter";
 
 const VIDEO_ID = "7FGtyAsvLH0";
 
-// $27 do-it-yourself guide: GoHighLevel payment link (charges through the
-// connected Authorize.net account; the "$27 Guide" workflow delivers the PDF by
-// email). If this is emptied, the button falls back to "Coming soon".
-const GUIDE_CHECKOUT_URL = "https://link.fastpaydirect.com/payment-link/6ac295eac0e70c7fefb72625";
+// Do-it-yourself book: The M.A.P. Game (replaced the $27 "Fix Your File" guide,
+// Dec 2026). Paste the Amazon link here once the book is live; until then the
+// card says "Coming soon" and points to a free call.
+const BOOK_AMAZON_URL = "";
 
-const guideContents = [
-  "Your rights under credit reporting law, in plain English",
-  "How to get all three reports free, every week",
-  "A line-by-line report audit and the 20 errors worth finding",
-  "8 fill-in-the-blank dispute letters for every common situation",
-  "What to do when an error stays, step by step",
-  "A 90-day plan, dispute tracker and scam warning signs",
+const bookContents = [
+  "Your rights under credit reporting and debt collection law, explained",
+  "How to get all of your reports and go through them line by line",
+  "How to find the errors worth disputing",
+  "Ready-to-use dispute letter templates",
+  "What to do when a bureau says an error is \"verified\"",
+  "A 90-day checklist, dispute tracker and glossary",
 ];
 
 export default function Store() {
@@ -143,7 +143,7 @@ export default function Store() {
             <StarterCard />
           </div>
 
-          {/* Do-it-yourself guide */}
+          {/* Do-it-yourself book */}
           <div
             id="guide"
             className="mt-12 mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8 scroll-mt-24"
@@ -151,51 +151,52 @@ export default function Store() {
             <div className="flex flex-col sm:flex-row sm:items-start gap-6">
               <div className="sm:w-1/3 text-center sm:text-left">
                 <div className="inline-block bg-[#D4AF37]/20 text-[#6b5410] text-xs font-black tracking-widest uppercase px-3 py-1 rounded-full mb-3">
-                  Prefer to do it yourself?
+                  {BOOK_AMAZON_URL ? "Prefer to do it yourself?" : "Coming soon"}
                 </div>
                 <h3
                   className="text-2xl font-black text-[#111111] mb-1"
                   style={{ fontFamily: "Montserrat, sans-serif" }}
                 >
-                  Fix Your File
+                  The M.A.P. Game
                 </h3>
-                <p className="text-slate-500 text-sm mb-3">The do-it-yourself credit report guide (26 pages)</p>
-                <div className="flex items-end justify-center sm:justify-start gap-1">
-                  <span className="text-4xl font-black text-[#111111]" style={{ fontFamily: "Montserrat, sans-serif" }}>
-                    $27
-                  </span>
-                  <span className="text-sm font-bold text-slate-400 mb-1">one time</span>
-                </div>
+                <p className="text-slate-500 text-sm mb-1">Mindset, Access &amp; Profile, by Malik East</p>
+                <p className="text-slate-500 text-sm">Our do-it-yourself credit book, in paperback and Kindle on Amazon.</p>
               </div>
               <div className="sm:w-2/3">
                 <ul className="space-y-2 mb-5">
-                  {guideContents.map((item) => (
+                  {bookContents.map((item) => (
                     <li key={item} className="flex items-start gap-2 text-sm text-slate-700">
                       <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#D4AF37] flex-shrink-0" />
                       {item}
                     </li>
                   ))}
                 </ul>
-                {GUIDE_CHECKOUT_URL ? (
+                {BOOK_AMAZON_URL ? (
                   <a
-                    href={GUIDE_CHECKOUT_URL}
+                    href={BOOK_AMAZON_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block w-full text-center font-black text-sm py-3.5 rounded-xl bg-[#D4AF37] text-[#111111] hover:opacity-90 transition-opacity shadow-md"
                     style={{ fontFamily: "Montserrat, sans-serif" }}
                   >
-                    Get the Guide — $27
+                    Get the Book on Amazon
                   </a>
                 ) : (
-                  <span
-                    className="block w-full text-center font-black text-sm py-3.5 rounded-xl bg-slate-200 text-slate-500"
-                    style={{ fontFamily: "Montserrat, sans-serif" }}
-                  >
-                    Coming soon
-                  </span>
+                  <>
+                    <p className="text-sm text-slate-700 mb-3">
+                      The book is on its way to Amazon. In the meantime, book a free call and we&rsquo;ll go over your reports with you.
+                    </p>
+                    <a
+                      href="/#booking"
+                      className="block w-full text-center font-black text-sm py-3.5 rounded-xl bg-[#D4AF37] text-[#111111] hover:opacity-90 transition-opacity shadow-md"
+                      style={{ fontFamily: "Montserrat, sans-serif" }}
+                    >
+                      Book a Free Call
+                    </a>
+                  </>
                 )}
                 <p className="mt-3 text-xs text-slate-500">
-                  An educational guide, not legal advice. No score or result is promised. You can dispute errors on your credit reports yourself, for free; this guide shows you how.
+                  An educational book, not legal advice. No score or result is promised. You can dispute errors on your credit reports yourself, for free; this book shows you how.
                 </p>
               </div>
             </div>
