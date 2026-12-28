@@ -29,9 +29,15 @@ Target live site: https://www.arisecreditpro.com (GitHub Pages, deployed from
   Level 1 Credit Shield Roadmap (4 steps), pricing, FAQ, booking band.
   Colors: dark slate #111111, metallic gold #D4AF37, white. CTAs at least
   48px tall; everything stacks to one column on phones.
-- Pricing shows the Starter Package ($100/month) only (owner's choice).
-  Offer details live in `client/src/lib/arise.ts`; the card is
-  `client/src/components/StarterCard.tsx` (Home and /store).
+- Home "Packages" section (id `pricing`, nav label "Packages") shows the
+  owner's Starter and Bronze value flyers from Canva (design DAHe33Of1G8,
+  pages 1-2) as images, `manus-storage/arise-starter-flyer.png` and
+  `arise-bronze-flyer.png`, each with a Book Your Free Credit Review button.
+  No package prices on the home page, including the billing FAQ (owner's
+  choice, Dec 2026). If the flyers change in Canva, re-export pages 1-2 at
+  1080 px wide and replace those files. /store still uses the Starter card in
+  `client/src/components/StarterCard.tsx` (offer details in
+  `client/src/lib/arise.ts`).
 - `/starter` is the owner's own Starter Package landing page (3D scroll
   animation, black & gold), kept as a standalone file:
   `client/public/starter/index.html`. Keep its look and animation; only the
