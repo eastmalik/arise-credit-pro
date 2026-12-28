@@ -2,14 +2,14 @@
  * Pricing Page — Arise Credit Pro
  * Design: Bold Financial Authority — Montserrat headlines, Nunito Sans body
  * Blue (#1d4ed8) + White theme
- * Pricing shows the Starter Package only (owner's choice, Dec 2026). The card
- * is shared with the home page (components/StarterCard.tsx).
+ * Packages: the Starter flyer with no price (owner's choice, Dec 2026),
+ * shared with the home page (components/PackageFlyers.tsx).
  */
 
 import { useEffect } from "react";
 import { Link } from "wouter";
 import ClientPortalCTA from "@/components/ClientPortalCTA";
-import StarterCard from "@/components/StarterCard";
+import PackageFlyers from "@/components/PackageFlyers";
 import FamilyFooter, { FLOW_URL } from "@/components/FamilyFooter";
 
 const VIDEO_ID = "7FGtyAsvLH0";
@@ -132,15 +132,15 @@ export default function Store() {
               className="text-3xl sm:text-4xl font-black text-[#111111] mb-3"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              Starter Package — $100 / month
+              Your First Step: The Starter Package
             </h2>
             <p className="text-slate-500 text-lg max-w-xl mx-auto">
-              Done-for-you credit restoration, one monthly round at a time. Here is exactly what it costs.
+              Done-for-you credit restoration, one monthly round at a time. Book your free credit review to get started.
             </p>
           </div>
 
           <div className="mt-12">
-            <StarterCard />
+            <PackageFlyers />
           </div>
 
           {/* Do-it-yourself book */}
