@@ -15,9 +15,9 @@ import FamilyFooter, { FLOW_URL } from "@/components/FamilyFooter";
 const VIDEO_ID = "7FGtyAsvLH0";
 
 // Do-it-yourself book: The M.A.P. Game (replaced the $27 "Fix Your File" guide,
-// Dec 2026). Paste the Amazon link here once the book is live; until then the
-// card says "Coming soon" and points to a free call.
-const BOOK_AMAZON_URL = "";
+// Dec 2026), paperback and Kindle on Amazon. If this is emptied, the card goes
+// back to "Coming soon" with a free-call button.
+const BOOK_AMAZON_URL = "https://www.amazon.com/dp/B0HY1JKYTL";
 
 const bookContents = [
   "Your rights under credit reporting and debt collection law, explained",
